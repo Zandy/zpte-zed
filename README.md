@@ -1,0 +1,75 @@
+# zpte-zed — ZPTE 模板语言的 Zed 编辑器扩展
+
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.15.0 的编辑器支持项（E8）。
+
+## 仓库结构
+
+```
+zpte-zed/
+├── tree-sitter-zpte/          # tree-sitter 语法（Rust/JS crate 形态）
+│   ├── grammar.js             # 语法定义（唯一真源）
+│   ├── package.json           # npm 形态元数据（tree-sitter-cli 脚本）
+│   └── test/corpus/           # 语料测试（logic / output / structure 三组 25 例）
+├── extensions/zpte/           # Zed 扩展目录（dev extension 安装目标）
+│   ├── extension.toml         # 扩展清单（id/版本/grammar 注册）
+│   └── languages/zpte/
+│       ├── config.toml        # 语言元数据（文件后缀 zpte / zpte.htm）
+│       └── highlights.scm     # 语法树节点 → Zed 标准捕获名映射
+└── README.md
+```
+
+## 语法覆盖
+
+以 `php-template-engine/docs/syntax.md` 与 `zpte-vscode/data/zpte.json` 为数据源：
+
+- **逻辑标签**：`<!--{…}-->` 定界符 + 全部指令名（if/elseif/else、loop/foreach/for 及 -else 变体、switch/case/break-case/break-default/default/break/continue、php、literal、set、template、include/include_once、autoescape、trans、extends/block/parent、custom-loop、when/else-when/end-when、date-format、debug-info、seo_meta/seo_og/seo_jsonld、macro/call、cache）+ `-` 空白修剪修饰符 + 未知/插件自定义指令兜底
+- **输出**：`{$expr}`、`{time}`、`{now}`、`{date "fmt"}`、`{echo expr}`、`{LANG key}`、`{CONST}`，过滤器链 `|filter:param`（含引号参数）
+- **is 测试**：`is [not] empty/null/array/object/int/string/bool/float/numeric/callable/scalar`（11 种类型结构化解析，island/issue 等普通词不误判）
+- **模板注释**：`<!--{* … *}-->`
+- **literal / php 保护区**：内容透传不解析（前缀分解法避开闭合标签）
+- **HTML 静态文本**：非模板形态的花括号（CSS `{color:red}`、`{Title}`、`{today}`）保持静态
+
+## 本地开发
+
+### grammar 生成与测试
+
+需要 tree-sitter CLI（`npm i -g tree-sitter-cli`、`cargo install tree-sitter-cli` 或 `brew install tree-sitter` 均可）：
+
+```bash
+cd tree-sitter-zpte
+tree-sitter generate
+tree-sitter test          # 语料全过即语法正确
+tree-sitter parse demo.zpte   # 任意模板文件的语法树预览
+```
+
+### 安装为 Zed dev extension
+
+1. 若在别的机器/路径使用，先调整 `extensions/zpte/extension.toml` 中 `[grammars.zpte]` 的 `repository` 为本仓库的 `file://` 绝对路径（Zed 支持本地 file:// 仓库，`path` 定位 `tree-sitter-zpte` 子目录）。
+2. 安装（二选一）：
+   - 命令行：`zed --install-dev-extension /path/to/zpte-zed/extensions/zpte`
+   - Zed 内：打开 Extensions 面板 → `Install Dev Extension`（或命令面板执行 `zed: install dev extension`）→ 选择 `extensions/zpte` 目录。
+
+编译 grammar 需 Rust（wasm32-wasip2 目标，Zed 会自动安装）与 wasi-sdk（Zed 自动下载）。
+
+## 高亮映射
+
+| 语法元素 | 节点 | Zed 捕获 |
+|---|---|---|
+| 逻辑标签定界符 | directive_start/end | `@punctuation.special` |
+| 指令名 | directive_keyword / custom_directive | `@keyword.directive`（回退 `@keyword`） |
+| is 测试 | is_test / is_type | `@keyword.operator` / `@type` |
+| 参数体 | arg_text | `@variable` |
+| 输出定界符与 `$`、`\|` | output / variable_output / filter | `@punctuation.special` / `@operator` |
+| 过滤器名 / 参数 | filter_name / filter_args | `@function` / `@string` |
+| time/now | builtin_output | `@constant.builtin` |
+| date/echo/LANG | 对应 output 节点 | `@function` |
+| 常量 | const_name | `@constant` |
+| 模板注释 | comment | `@comment` |
+| literal/php 内容 | literal_content / php_content | 不捕获（透传默认样式） |
+
+## 已知限制
+
+- 块指令不做配对嵌套（开/闭标签为兄弟节点）——与主流模板 tree-sitter 语法一致
+- php 块内容不嵌套 PHP 语法解析（透传节点）
+- 定界符为引擎默认形态（`<!--{ }-->` / `{ }` / `<!--{* *}-->`）；自定义定界符（`[% %]` 等）不在本语法范围
+- `{$var}` 输出表达式作为整体 token（不做 PHP 内部表达式结构化）

@@ -1,0 +1,248 @@
+==================
+if / elseif / else 条件块
+==================
+<!--{if $n > 10}-->大<!--{elseif $n > 5}-->中<!--{else}-->小<!--{/if}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+loop 循环含 $_zte_loop 元数据输出
+==================
+<!--{loop $rows AS $r}-->{$_zte_loop->index}:{$r}<!--{/loop}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (output
+    (variable_output
+      (output_expression)))
+  (html_text)
+  (output
+    (variable_output
+      (output_expression)))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+loop-else 空态分支
+==================
+<!--{loop $rows as $r}-->x<!--{loop-else}-->暂无数据<!--{/loop}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+foreach / foreach-else 空态分支
+==================
+<!--{foreach $rows as $k => $v}-->x<!--{foreach-else}-->空<!--{/foreach}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+for 计数循环
+==================
+<!--{for $i = 0; $i < 3; $i++}--><span>{$i}</span><!--{/for}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (output
+    (variable_output
+      (output_expression)))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+switch 分支家族（case / break-case / default）
+==================
+<!--{switch $status}--><!--{case 'active'}-->活跃<!--{break-case 'pending'}-->待审<!--{break-default}-->未激活<!--{default}-->未知<!--{/switch}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+when / else-when / end-when 插件条件
+==================
+<!--{when $score >= 90}-->优秀<!--{else-when}-->待提高<!--{end-when}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword)))))
+
+==================
+空白控制修饰符（- 修剪）
+==================
+A   <!--{-if $a}-->X<!--{-/if-}--> B
+---
+
+(template
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (html_text))
+
+==================
+嵌套块（if 内嵌 loop）
+==================
+<!--{if $items is array}--><!--{loop $items as $item}--><li>{$item}</li><!--{/loop}--><!--{/if}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (is_test
+          (is_type)))))
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (output
+    (variable_output
+      (output_expression)))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))

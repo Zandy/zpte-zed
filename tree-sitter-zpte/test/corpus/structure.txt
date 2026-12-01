@@ -1,0 +1,228 @@
+==================
+literal 字面块（内容透传不解析）
+==================
+<!--{literal}-->{$raw} <!--{if $x}-->y<!--{/if}--><!--{/literal}-->
+---
+
+(template
+  (literal_block
+    (literal_open)
+    (literal_content)
+    (literal_close)))
+
+==================
+php 代码块与 set 赋值
+==================
+<!--{set $total = count($rows)}--><!--{php}-->$x = 1 + 1;<!--{/php}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (php_block
+    (php_open)
+    (php_content)
+    (php_close)))
+
+==================
+template 包含（with 传参与 only 隔离）
+==================
+<!--{template child.htm with=["k"=>"v"] only}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)))))
+
+==================
+include / include_once 文件包含
+==================
+<!--{include helper.php}-->
+<!--{include_once init.php}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)))))
+
+==================
+extends 继承与 block / parent
+==================
+<!--{extends base.htm}-->
+<!--{block name="content"}-->内容<!--{parent}--><!--{/block}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+macro 宏定义与 call 调用
+==================
+<!--{macro name="fmtDate" date="" format="Y-m-d"}-->{echo date($format, strtotime($date))}<!--{/macro}-->
+<p><!--{call name="fmtDate" date="$postDate"}--></p>
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (output
+    (echo_output
+      (output_argument)))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text))
+
+==================
+trans i18n 复数化
+==================
+<!--{trans key="apples" count="$n" zero="无苹果" one="1 apple" other="%d apples"}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)))))
+
+==================
+autoescape 上下文转义块
+==================
+<script>var s = <!--{autoescape js}-->{$userInput}<!--{/autoescape}-->;</script>
+---
+
+(template
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (output
+    (variable_output
+      (output_expression)))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (html_text))
+
+==================
+seo_meta 指令（输出嵌在参数体内）
+==================
+<!--{seo_meta title="{$pageTitle}" description="$desc"}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (output
+          (variable_output
+            (output_expression)))
+        (arg_text)))))
+
+==================
+HTML 静态文本与 CSS 花括号不误吞
+==================
+<!DOCTYPE html>
+<style>.a{color:red}</style>
+{PHP_VERSION}
+---
+
+(template
+  (html_text)
+  (output
+    (const_output
+      (const_name))))
+
+==================
+未知 / 插件自定义指令原样解析
+==================
+X<!--{custom-thing a=1}-->Y
+---
+
+(template
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (custom_directive))
+      (directive_args
+        (arg_text))))
+  (html_text))
+
+==================
+cache 片段缓存块（插件）
+==================
+<!--{cache key="user_list" time="3600"}--><div>内容</div><!--{/cache}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))

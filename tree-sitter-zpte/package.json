@@ -1,0 +1,26 @@
+{
+  "name": "tree-sitter-zpte",
+  "version": "0.1.0",
+  "description": "ZPTE 模板语言的 tree-sitter 语法（供 Zed 扩展与通用解析使用）",
+  "main": "grammar.js",
+  "keywords": [
+    "tree-sitter",
+    "zpte",
+    "template"
+  ],
+  "license": "MIT",
+  "tree-sitter": [
+    {
+      "scope": "source.zpte",
+      "file-types": ["zpte", "zpte.htm"],
+      "injection-regex": "^zpte$"
+    }
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.25.0"
+  }
+}

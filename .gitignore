@@ -1,0 +1,7 @@
+# tree-sitter 生成产物与依赖
+tree-sitter-zpte/src/
+tree-sitter-zpte/node_modules/
+tree-sitter-zpte/target/
+tree-sitter-zpte/pkg/
+*.log
+.DS_Store

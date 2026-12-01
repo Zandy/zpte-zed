@@ -1,0 +1,17 @@
+# ZPTE 模板语言 Zed 扩展清单
+id = "zpte"
+name = "ZPTE"
+version = "0.1.0"
+schema_version = 1
+authors = ["Zandy"]
+description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语法与高亮）"
+repository = "https://github.com/zandy/zpte-zed"
+
+# tree-sitter 语法注册。
+# 发布时：repository 指向托管 tree-sitter-zpte 的仓库，并补 rev（Git commit SHA）。
+# 本地开发：安装 dev extension 前，可把 repository 改为 file:// 绝对路径，
+#   例如 repository = "file:///private/var/www/zandy/zpte-zed"（Zed 支持本地 file:// 仓库），
+#   path 字段定位仓库内的 grammar 子目录。
+[grammars.zpte]
+repository = "https://github.com/zandy/zpte-zed"
+path = "tree-sitter-zpte"

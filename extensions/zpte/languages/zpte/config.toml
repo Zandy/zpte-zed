@@ -1,0 +1,8 @@
+# ZPTE 语言元数据（Zed 扩展）
+name = "ZPTE"
+grammar = "zpte"
+
+# 文件后缀：ZPTE 模板文件（与 zpte-vscode 的 data/zpte.json languageId 对齐）
+path_suffixes = ["zpte", "zpte.htm"]
+
+# ZPTE 无行注释形态（模板注释为 <!--{* ... *}--> 块结构），故不配置 line_comments

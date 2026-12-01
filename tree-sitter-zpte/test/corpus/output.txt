@@ -1,0 +1,152 @@
+==================
+变量输出与过滤器链
+==================
+<h1>{$user['name']}</h1>
+<p>{$s|upper|truncate:10|escape}</p>
+---
+
+(template
+  (html_text)
+  (output
+    (variable_output
+      (output_expression)))
+  (html_text)
+  (output
+    (variable_output
+      (output_expression)
+      (filter_chain
+        (filter
+          (filter_name
+            (identifier)))
+        (filter
+          (filter_name
+            (identifier))
+          (filter_args))
+        (filter
+          (filter_name
+            (identifier))))))
+  (html_text))
+
+==================
+过滤器引号参数（参数含 | 字符）
+==================
+{$var|truncate:"10|20"|escape}
+---
+
+(template
+  (output
+    (variable_output
+      (output_expression)
+      (filter_chain
+        (filter
+          (filter_name
+            (identifier))
+          (filter_args))
+        (filter
+          (filter_name
+            (identifier)))))))
+
+==================
+is 测试（not 否定与链式连接）
+==================
+<!--{if $a is not empty and $b is numeric}-->Y<!--{/if}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (is_test
+          (is_type))
+        (arg_text)
+        (is_test
+          (is_type)))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+is 测试（island 等普通词不误判）
+==================
+<!--{if $listed}-->L<!--{/if}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword)))))
+
+==================
+时间函数 / PHP 常量 / 语言包
+==================
+{time}-{now}|{ZTE_DOC_CONST}|{LANG title}
+---
+
+(template
+  (output
+    (builtin_output))
+  (html_text)
+  (output
+    (builtin_output))
+  (html_text)
+  (output
+    (const_output
+      (const_name)))
+  (html_text)
+  (output
+    (lang_output
+      (lang_key))))
+
+==================
+echo 表达式与 date 格式化
+==================
+{echo date('Y-m-d H:i:s')}
+{date "Y-m-d"}
+---
+
+(template
+  (output
+    (echo_output
+      (output_argument)))
+  (output
+    (date_output
+      (output_argument))))
+
+==================
+模板注释（编译期剥离）
+==================
+A<!--{* 这是注释内容 *}-->B
+---
+
+(template
+  (html_text)
+  (comment
+    (comment_text))
+  (html_text))
+
+==================
+对象链与方法调用输出
+==================
+{$_zte_loop->parent->index}{echo xxx($aaa, $bbb)}
+---
+
+(template
+  (output
+    (variable_output
+      (output_expression)))
+  (output
+    (echo_output
+      (output_argument))))
