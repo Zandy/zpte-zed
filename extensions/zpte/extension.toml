@@ -8,7 +8,7 @@ description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语
 repository = "https://github.com/Zandy/zpte-zed"
 
 # tree-sitter 语法注册。
-# grammar 托管于 GitHub 仓库（tree-sitter-zpte 子目录），rev 锁定当前提交。
+# grammar 托管于远程仓库（tree-sitter-zpte 子目录），rev 锁定当前提交。
 # 本地开发安装：把 repository 改为 file:// 绝对路径
 # （如 file:///private/var/www/zandy/zpte-zed），path 定位 grammar 子目录。
 # LSP 语义后端（zpte-language-server）——Zed 原生 language_servers 配置。
