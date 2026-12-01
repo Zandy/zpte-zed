@@ -5,13 +5,20 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Zandy"]
 description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语法与高亮）"
-repository = "https://github.com/zandy/zpte-zed"
+repository = "https://github.com/Zandy/zpte-zed"
 
 # tree-sitter 语法注册。
-# 发布时：repository 指向托管 tree-sitter-zpte 的仓库，并补 rev（Git commit SHA）。
-# 本地开发：安装 dev extension 前，可把 repository 改为 file:// 绝对路径，
-#   例如 repository = "file:///private/var/www/zandy/zpte-zed"（Zed 支持本地 file:// 仓库），
-#   path 字段定位仓库内的 grammar 子目录。
+# grammar 托管于 Gitea 仓库（tree-sitter-zpte 子目录）；发布/安装时按 Zed
+# 要求补 rev（Git commit SHA）。本地开发安装：把 repository 改为 file:// 绝对路径
+# （如 file:///private/var/www/zandy/zpte-zed），path 定位 grammar 子目录。
+# LSP 语义后端（zpte-language-server）——Zed 原生 language_servers 配置。
+# binary.path 按本机 zpte-lsp 安装位置调整；未安装 zpte-lsp 时该条目静默
+# 跳过（仅高亮，语义能力不可用——建议安装 zpte-language-server）。
+[language_servers.zpte-lsp]
+name = "zpte-lsp"
+language = "ZPTE"
+binary = { path = "/private/var/www/zandy/zpte-language-server/bin/zpte-lsp", arguments = [] }
+
 [grammars.zpte]
-repository = "https://github.com/zandy/zpte-zed"
+repository = "https://github.com/Zandy/zpte-zed"
 path = "tree-sitter-zpte"

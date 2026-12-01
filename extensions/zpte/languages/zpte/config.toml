@@ -5,4 +5,7 @@ grammar = "zpte"
 # 文件后缀：ZPTE 模板文件（与 zpte-vscode 的 data/zpte.json languageId 对齐）
 path_suffixes = ["zpte", "zpte.htm"]
 
+# 语义能力经 zpte-lsp（见 extension.toml 的 [language_servers.zpte-lsp]）
+language_servers = ["zpte-lsp"]
+
 # ZPTE 无行注释形态（模板注释为 <!--{* ... *}--> 块结构），故不配置 line_comments
