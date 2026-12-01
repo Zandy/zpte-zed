@@ -2,6 +2,21 @@
 
 [ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.15.0 的编辑器支持项（E8）。
 
+## 推荐路径：ZPTE 的 IDE 支持以 LSP 为中心（业界标准）
+
+ZPTE 的语义能力（诊断/补全/悬停/定义/大纲/折叠）由独立后端
+**zpte-language-server** 统一供给（VSCode / JetBrains / Neovim / Zed 全部
+原生支持 LSP）。本仓库的 tree-sitter grammar 是 **Zed 平台的高亮兜底**
+（Zed 无 grammar 即无着色）——语义能力请配置 LSP：
+
+```json
+// Zed settings.json（langauge_servers 指到 zpte-lsp）
+"languages": { "ZPTE": { "language_servers": ["zpte-lsp"] } },
+"language_servers": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
+```
+
+本 grammar 的价值：语法树结构高亮（TextMate/正则不可替代的嵌套与透传语义）。
+
 ## 仓库结构
 
 ```
