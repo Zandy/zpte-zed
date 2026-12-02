@@ -5,7 +5,7 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Zandy"]
 description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语法与高亮）"
-repository = "https://github.com/Zandy/zpte-zed"
+repository = "http://github.com/Zandy/zpte-zed.git"
 
 # tree-sitter 语法注册。
 # grammar 托管于远程仓库（tree-sitter-zpte 子目录），rev 锁定当前提交。
@@ -17,9 +17,9 @@ repository = "https://github.com/Zandy/zpte-zed"
 [language_servers.zpte-lsp]
 name = "zpte-lsp"
 language = "ZPTE"
-binary = { path = "/private/var/www/zandy/zpte-language-server/bin/zpte-lsp", arguments = [] }
+binary = { path = "../zpte-language-server/bin/zpte-lsp", arguments = [] }
 
 [grammars.zpte]
-repository = "https://github.com/Zandy/zpte-zed"
-rev = "bce2ebeab2737ef912124c4b9786f0ddd088186f"
+repository = "http://github.com/Zandy/zpte-zed.git"
+rev = "4c04f97e8310f33ea463bb42ac75d355f9f7ede2"
 path = "tree-sitter-zpte"
