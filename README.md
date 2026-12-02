@@ -35,7 +35,7 @@ zpte-zed/
 
 ## 语法覆盖
 
-以 `php-template-engine/docs/syntax.md` 与 `zpte-vscode/data/zpte.json` 为数据源：
+以 `php-template-engine/docs/syntax.md` 与 `zpte-vscode/server/data/zpte.json` 为数据源：
 
 - **逻辑标签**：`<!--{…}-->` 定界符 + 全部指令名（if/elseif/else、loop/foreach/for 及 -else 变体、switch/case/break-case/break-default/default/break/continue、php、literal、set、template、include/include_once、autoescape、trans、extends/block/parent、custom-loop、when/else-when/end-when、date-format、debug-info、seo_meta/seo_og/seo_jsonld、macro/call、cache）+ `-` 空白修剪修饰符 + 未知/插件自定义指令兜底
 - **输出**：`{$expr}`、`{time}`、`{now}`、`{date "fmt"}`、`{echo expr}`、`{LANG key}`、`{CONST}`，过滤器链 `|filter:param`（含引号参数）
