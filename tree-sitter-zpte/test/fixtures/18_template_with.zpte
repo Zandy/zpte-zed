@@ -1,0 +1,1 @@
+<!--{foreach $rows as $r}--><!--{template sub.htm with=["k"=>$r]}--><!--{/foreach}-->

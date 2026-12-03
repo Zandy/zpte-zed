@@ -1,0 +1,18 @@
+(template [0, 0] - [5, 0]
+  (html_text [0, 0] - [0, 1])
+  (fence_block [0, 1] - [4, 0]
+    open: (fence_open [0, 1] - [2, 0])
+    line: (fence_line [2, 0] - [3, 0])
+    close: (fence_close [3, 0] - [4, 0]))
+  (directive [4, 0] - [4, 14]
+    (directive_start [4, 0] - [4, 14]
+      name: (directive_name [4, 5] - [4, 7]
+        (directive_keyword [4, 5] - [4, 7]))
+      args: (directive_args [4, 7] - [4, 10]
+        (arg_text [4, 7] - [4, 10]))))
+  (html_text [4, 14] - [4, 15])
+  (directive [4, 15] - [4, 27]
+    (directive_end [4, 15] - [4, 27]
+      name: (directive_name [4, 21] - [4, 23]
+        (directive_keyword [4, 21] - [4, 23]))))
+  (fence_junk [4, 27] - [5, 0]))

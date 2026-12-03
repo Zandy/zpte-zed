@@ -1,0 +1,1 @@
+{time} {now} {date "Y-m-d"} {echo $x + 1} {LANG settings.title} {CONST_MAX}

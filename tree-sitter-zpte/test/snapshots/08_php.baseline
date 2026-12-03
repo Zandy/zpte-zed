@@ -1,0 +1,6 @@
+(template [0, 0] - [1, 0]
+  (php_block [0, 0] - [0, 34]
+    (php_open [0, 0] - [0, 12])
+    content: (php_content [0, 12] - [0, 21])
+    (php_close [0, 21] - [0, 34]))
+  (fence_junk [0, 34] - [1, 0]))

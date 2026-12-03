@@ -1,0 +1,8 @@
+(template [0, 0] - [1, 0]
+  (directive [0, 0] - [0, 52]
+    (directive_start [0, 0] - [0, 52]
+      name: (directive_name [0, 5] - [0, 10]
+        (directive_keyword [0, 5] - [0, 10]))
+      args: (directive_args [0, 10] - [0, 48]
+        (arg_text [0, 10] - [0, 48]))))
+  (fence_junk [0, 52] - [1, 0]))

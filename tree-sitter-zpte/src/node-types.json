@@ -177,6 +177,42 @@
     }
   },
   {
+    "type": "fence_block",
+    "named": true,
+    "fields": {
+      "close": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "fence_close",
+            "named": true
+          }
+        ]
+      },
+      "line": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "fence_line",
+            "named": true
+          }
+        ]
+      },
+      "open": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "fence_open",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "filter",
     "named": true,
     "fields": {
@@ -397,6 +433,14 @@
           "named": true
         },
         {
+          "type": "fence_block",
+          "named": true
+        },
+        {
+          "type": "fence_junk",
+          "named": true
+        },
+        {
           "type": "html_text",
           "named": true
         },
@@ -516,6 +560,22 @@
   {
     "type": "empty",
     "named": false
+  },
+  {
+    "type": "fence_close",
+    "named": true
+  },
+  {
+    "type": "fence_junk",
+    "named": true
+  },
+  {
+    "type": "fence_line",
+    "named": true
+  },
+  {
+    "type": "fence_open",
+    "named": true
   },
   {
     "type": "float",

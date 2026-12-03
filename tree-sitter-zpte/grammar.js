@@ -6,7 +6,7 @@
  * - zpte-vscode/data/zpte.json（指令 / 过滤器 / is 类型清单数据源）
  *
  * 设计要点：
- * - HTML 静态文本（html_text）为最低优先级兜底规则，透传片段不误吞模板结构
+ * - HTML 静态文本（html_text）为分行化兜底规则（不跨换行），透传片段不误吞模板结构
  * - literal / php 块内容透传：用「前缀分解法」避开闭合标签
  *   （tree-sitter 使用 Rust regex，不支持前瞻断言）
  * - 节点命名对齐 Zed 高亮约定：directive / output / filter / comment
@@ -76,39 +76,66 @@ module.exports = grammar({
 
   extras: ($) => [/\s/],
 
+  // 外部扫描 token：栅栏三件 + fence_junk（栅栏外短跑行兜底）——
+  // 行首栅栏的行锚定语义 Rust regex 无法表达，由 src/scanner.c 承载；
+  // 花括号判别（{}/{$}/{time}... vs 静态）仍由内部 html_text 承担
+  externals: ($) => [$.fence_open, $.fence_line, $.fence_close, $.fence_junk],
+
   rules: {
-    // 模板根节点：静态文本与模板结构任意交错
+    // 模板根节点：静态文本（html_text 分行段）与模板结构任意交错
     template: ($) =>
       repeat(
         choice(
           $.literal_block,
           $.php_block,
           $.comment,
+          $.fence_block,
+          $.fence_junk,
           $.directive,
           $.output,
           $.html_text,
         ),
       ),
 
+
     /**
-     * HTML 静态文本（外部片段 / 透传）。
-     * 花括号仅在非输出形态首字符时归入文本（排除 $、大写字母与 time/now/date/echo/
-     * LANG 的首字母，并给出前缀规避规则），使 {color:red}、{Title}、{today}
-     * 保持静态，而 {$var}、{time}、{CONST} 走输出规则——两类 token 首字符互斥，
-     * 同优先级下词法「长者优先」即可正确选择，无需负向 lexical precedence
-     * （负优先级会无视长度直接落败，导致 {color:red} 解析失败）。
+     * markdown 代码栅栏展示上下文（v1.17.0）：内容透传不解析。
+     * 三件均为外部扫描 token（行首锚定由 src/scanner.c 实现）：
+     * - open：行首（允许缩进）``` / ~~~ 三连以上，信息串不含同族字符
+     * - line：栅栏内的内容行（含空行）
+     * - close：行首同族标记（长度 ≥ open）且行内仅空白
+     * 未闭合栅栏到 EOF 由 close 缺席 + 容错恢复承接。
+     */
+    fence_block: ($) =>
+      prec(
+        1,
+        seq(
+          field("open", $.fence_open),
+          repeat(field("line", $.fence_line)),
+          optional(field("close", $.fence_close)),
+        ),
+      ),
+
+    /**
+     * HTML 静态文本（外部片段 / 透传）——分行化（不跨换行：换行交
+     * extras，行首边界让外部栅栏扫描器介入）。反引号起点行由 fence
+     * 规则独占（三连=栅栏，1-2 连=行内散反引号静态文本）。
+     * 花括号仅在非输出形态首字符时归入文本（排除 $、大写字母与 time/
+     * now/date/echo/LANG 的首字母，并给出前缀规避规则），使 {color:red}、
+     * {Title}、{today} 保持静态，而 {$var}、{time}、{CONST} 走输出规则。
      */
     html_text: ($) =>
       token(
         repeat1(
           choice(
-              /[^<{]+/,            // 普通字符段
-              /<[^!]/,             // '<' 后非 '!'：普通 HTML 标签
-              /<![^-]/,            // '<!' 后非 '-'：<!DOCTYPE 等
-              /<!-[^-]/,           // '<!-' 后非 '--'：残缺注释前缀
-              /<!--[^{*]/,         // '<!--' 后非 '{'/'*'：普通 HTML 注释
-              /\{\{/,              // 双花括号字面（前端模板字符串等）
-              /\{[^{$A-Ztnde]/,    // '{' 后非输出形态首字符（CSS/JS 花括号等）
+              /[^<`\n{]+/,        // 普通字符段（不含反引号/换行）
+              /`{1,2}[^<`\n{]*/,  // 行内散反引号（三连起点由 fence 独占）
+              /<[^!\n]/,          // '<' 后非 '!'：普通 HTML 标签
+              /<![^-\n]/,         // '<!' 后非 '-'：<!DOCTYPE 等
+              /<!-[^-\n]/,        // '<!-' 后非 '--'：残缺注释前缀
+              /<!--[^{*\n]/,      // '<!--' 后非 '{'/'*'：普通 HTML 注释
+              /\{\{/,            // 双花括号字面（前端模板字符串等）
+              /\{[^{$A-Ztnde\n]/, // '{' 后非输出形态首字符（CSS/JS 花括号等）
               // time 前缀规避
               /\{t[^i]/, /\{ti[^m]/, /\{tim[^e]/, /\{time[a-zA-Z0-9_]/,
               // now 前缀规避
