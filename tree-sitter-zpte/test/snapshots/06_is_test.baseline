@@ -1,0 +1,9 @@
+(template [0, 0] - [1, 0]
+  (output [0, 0] - [0, 13]
+    (variable_output [0, 1] - [0, 12]
+      expression: (output_expression [0, 2] - [0, 12])))
+  (fence_junk [0, 13] - [0, 14])
+  (output [0, 14] - [0, 48]
+    (variable_output [0, 15] - [0, 47]
+      expression: (output_expression [0, 16] - [0, 47])))
+  (fence_junk [0, 48] - [1, 0]))

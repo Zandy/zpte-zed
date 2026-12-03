@@ -1,0 +1,1 @@
+值 {$name} 和 {$user.score|upper}

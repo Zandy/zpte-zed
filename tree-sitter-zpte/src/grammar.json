@@ -22,6 +22,14 @@
           },
           {
             "type": "SYMBOL",
+            "name": "fence_block"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "fence_junk"
+          },
+          {
+            "type": "SYMBOL",
             "name": "directive"
           },
           {
@@ -35,6 +43,50 @@
         ]
       }
     },
+    "fence_block": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "open",
+            "content": {
+              "type": "SYMBOL",
+              "name": "fence_open"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "FIELD",
+              "name": "line",
+              "content": {
+                "type": "SYMBOL",
+                "name": "fence_line"
+              }
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "close",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "fence_close"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "html_text": {
       "type": "TOKEN",
       "content": {
@@ -44,23 +96,27 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "[^<{]+"
+              "value": "[^<`\\n{]+"
             },
             {
               "type": "PATTERN",
-              "value": "<[^!]"
+              "value": "`{1,2}[^<`\\n{]*"
             },
             {
               "type": "PATTERN",
-              "value": "<![^-]"
+              "value": "<[^!\\n]"
             },
             {
               "type": "PATTERN",
-              "value": "<!-[^-]"
+              "value": "<![^-\\n]"
             },
             {
               "type": "PATTERN",
-              "value": "<!--[^{*]"
+              "value": "<!-[^-\\n]"
+            },
+            {
+              "type": "PATTERN",
+              "value": "<!--[^{*\\n]"
             },
             {
               "type": "PATTERN",
@@ -68,7 +124,7 @@
             },
             {
               "type": "PATTERN",
-              "value": "\\{[^{$A-Ztnde]"
+              "value": "\\{[^{$A-Ztnde\\n]"
             },
             {
               "type": "PATTERN",
@@ -1471,7 +1527,24 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "fence_open"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "fence_line"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "fence_close"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "fence_junk"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

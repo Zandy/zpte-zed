@@ -1,0 +1,23 @@
+(template [0, 0] - [1, 0]
+  (output [0, 0] - [0, 6]
+    (builtin_output [0, 1] - [0, 5]))
+  (fence_junk [0, 6] - [0, 7])
+  (output [0, 7] - [0, 12]
+    (builtin_output [0, 8] - [0, 11]))
+  (fence_junk [0, 12] - [0, 13])
+  (output [0, 13] - [0, 27]
+    (date_output [0, 14] - [0, 26]
+      argument: (output_argument [0, 18] - [0, 26])))
+  (fence_junk [0, 27] - [0, 28])
+  (output [0, 28] - [0, 41]
+    (echo_output [0, 29] - [0, 40]
+      argument: (output_argument [0, 33] - [0, 40])))
+  (fence_junk [0, 41] - [0, 42])
+  (output [0, 42] - [0, 63]
+    (lang_output [0, 43] - [0, 62]
+      key: (lang_key [0, 48] - [0, 62])))
+  (fence_junk [0, 63] - [0, 64])
+  (output [0, 64] - [0, 75]
+    (const_output [0, 65] - [0, 74]
+      name: (const_name [0, 65] - [0, 74])))
+  (fence_junk [0, 75] - [1, 0]))

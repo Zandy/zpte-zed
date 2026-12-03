@@ -1,0 +1,15 @@
+(template [0, 0] - [1, 0]
+  (html_text [0, 0] - [0, 4])
+  (output [0, 4] - [0, 11]
+    (variable_output [0, 5] - [0, 10]
+      expression: (output_expression [0, 6] - [0, 10])))
+  (fence_junk [0, 11] - [0, 12])
+  (html_text [0, 12] - [0, 16])
+  (output [0, 16] - [0, 35]
+    (variable_output [0, 17] - [0, 34]
+      expression: (output_expression [0, 18] - [0, 28])
+      (filter_chain [0, 28] - [0, 34]
+        (filter [0, 28] - [0, 34]
+          name: (filter_name [0, 29] - [0, 34]
+            (identifier [0, 29] - [0, 34]))))))
+  (fence_junk [0, 35] - [1, 0]))

@@ -1,0 +1,18 @@
+(template [0, 0] - [1, 0]
+  (directive [0, 0] - [0, 28]
+    (directive_start [0, 0] - [0, 28]
+      name: (directive_name [0, 5] - [0, 12]
+        (directive_keyword [0, 5] - [0, 12]))
+      args: (directive_args [0, 12] - [0, 24]
+        (arg_text [0, 12] - [0, 24]))))
+  (directive [0, 28] - [0, 68]
+    (directive_start [0, 28] - [0, 68]
+      name: (directive_name [0, 33] - [0, 41]
+        (directive_keyword [0, 33] - [0, 41]))
+      args: (directive_args [0, 41] - [0, 64]
+        (arg_text [0, 41] - [0, 64]))))
+  (directive [0, 68] - [0, 85]
+    (directive_end [0, 68] - [0, 85]
+      name: (directive_name [0, 74] - [0, 81]
+        (directive_keyword [0, 74] - [0, 81]))))
+  (fence_junk [0, 85] - [1, 0]))

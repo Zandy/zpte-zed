@@ -1,0 +1,6 @@
+(template [0, 0] - [1, 0]
+  (literal_block [0, 0] - [0, 47]
+    (literal_open [0, 0] - [0, 16])
+    content: (literal_content [0, 16] - [0, 30])
+    (literal_close [0, 30] - [0, 47]))
+  (fence_junk [0, 47] - [1, 0]))

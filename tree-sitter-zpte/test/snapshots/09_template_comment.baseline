@@ -1,0 +1,4 @@
+(template [0, 0] - [1, 0]
+  (comment [0, 0] - [0, 25]
+    text: (comment_text [0, 6] - [0, 20]))
+  (fence_junk [0, 25] - [1, 0]))
