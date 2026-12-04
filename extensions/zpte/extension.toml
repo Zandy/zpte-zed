@@ -1,7 +1,7 @@
 # ZPTE 模板语言 Zed 扩展清单
 id = "zpte"
 name = "ZPTE"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Zandy"]
 description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语法与高亮）"
@@ -21,5 +21,5 @@ binary = { path = "../zpte-language-server/bin/zpte-lsp", arguments = [] }
 
 [grammars.zpte]
 repository = "http://gitea.tetx.dev:3000/zandy/zpte-zed.git"
-rev = "4c04f97e8310f33ea463bb42ac75d355f9f7ede2"
+rev = "59dde5974b3fda651d367c5f54caaf5330d81d25"
 path = "tree-sitter-zpte"
