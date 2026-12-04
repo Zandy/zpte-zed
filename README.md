@@ -1,6 +1,6 @@
 # zpte-zed — ZPTE 模板语言的 Zed 编辑器扩展
 
-[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.15.0 的编辑器支持项（E8）。
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.17.x 的编辑器支持项（E8）。
 
 ## 推荐路径：ZPTE 的 IDE 支持以 LSP 为中心（业界标准）
 
@@ -60,7 +60,7 @@ tree-sitter parse demo.zpte   # 任意模板文件的语法树预览
 
 ### 安装为 Zed dev extension
 
-1. 若在别的机器/路径使用，先调整 `extensions/zpte/extension.toml` 中 `[grammars.zpte]` 的 `repository` 为本仓库的 `file://` 绝对路径（Zed 支持本地 file:// 仓库，`path` 定位 `tree-sitter-zpte` 子目录）。
+1. `extension.toml` 的 `[grammars.zpte].repository` 默认指向 GitHub 公开仓；本地开发时可按需改回本机 `file://` 绝对路径（`path` 定位 `tree-sitter-zpte` 子目录）。
 2. 安装（二选一）：
    - 命令行：`zed --install-dev-extension /path/to/zpte-zed/extensions/zpte`
    - Zed 内：打开 Extensions 面板 → `Install Dev Extension`（或命令面板执行 `zed: install dev extension`）→ 选择 `extensions/zpte` 目录。
