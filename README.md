@@ -70,20 +70,22 @@ tree-sitter parse demo.zpte   # 任意模板文件的语法树预览
 ### 无 GitHub 直连环境的安装（wasi-sdk 镜像）
 
 Zed 编译 grammar 时会从 GitHub 下载 wasi-sdk（约 300MB）——无直连环境会
-`Connection reset` 失败（`resolving clang path`）。三条出路任选：
+`Connection reset` 失败（`resolving clang path`）。
 
-**方法一（推荐）：从本仓库 Gitea 镜像下载 wasi-sdk，一键就位**
+**内网用户（可访问本 Gitea）：方法一（推荐）——从 Gitea 镜像下载 wasi-sdk**
 
 ```bash
-# 下载（国内直连可达）
 curl -L -o /tmp/wasi-sdk.tar.gz \
   "http://gitea.tetx.dev:3000/zandy/zpte-zed/releases/download/v0.2.0/wasi-sdk-34.0-arm64-macos.tar.gz"
-# 解压到 Zed 的编译缓存位（VERSION 文件 + bin/clang 齐备即被认可）
 mkdir -p ~/Library/Application\ Support/Zed/extensions/build
 tar -xzf /tmp/wasi-sdk.tar.gz -C /tmp
 mv /tmp/wasi-sdk-34.0-arm64-macos ~/Library/Application\ Support/Zed/extensions/build/wasi-sdk
 # 之后正常安装 dev extension——Zed 检测到 34.0 缓存即跳过下载
 ```
+
+**公网用户（无法访问本 Gitea）**：见下节「对外分发」——正式渠道是
+Zed 官方扩展市场（预编译分发，零 wasi-sdk）；过渡期走 GitHub 镜像仓 +
+自备 wasi-sdk（方法二）或代理。
 
 **方法二：`WASI_SDK_PATH` 环境变量（Zed 官方机制）**
 
@@ -95,6 +97,14 @@ launchctl setenv WASI_SDK_PATH /path/to/wasi-sdk-34.0-arm64-macos
 ```
 
 **方法三：代理/VPN**——让 Zed 直连 GitHub 下载成功即可，无需其他操作。
+
+## 对外分发
+
+- **正式渠道（规划中）**：GitHub 公开仓库 → 提交 PR 至
+  `zed-industries/extensions` 官方扩展市场——Zed 官方 CI 预编译
+  grammar WASM，公网用户从 Zed 内置 Extensions 面板一键安装，
+  **无需 Rust、无需 wasi-sdk、零下载**。
+- **过渡渠道**：GitHub 镜像仓（待建）+ 本节方法二/三。
 
 ## 高亮映射
 
