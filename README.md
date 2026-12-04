@@ -41,7 +41,8 @@ zpte-zed/
 │   ├── extension.toml         # 扩展清单（id/版本/grammar 注册）
 │   └── languages/zpte/
 │       ├── config.toml        # 语言元数据（文件后缀 zpte / zpte.htm）
-│       └── highlights.scm     # 语法树节点 → Zed 标准捕获名映射
+│       ├── highlights.scm     # 语法树节点 → Zed 标准捕获名映射
+│       └── injections.scm     # HTML 注入（html_text 静态段按 HTML 着色，0.2.1+）
 └── README.md
 ```
 

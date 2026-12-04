@@ -1,7 +1,7 @@
 # ZPTE 模板语言 Zed 扩展清单
 id = "zpte"
 name = "ZPTE"
-version = "0.2.0"
+version = "0.2.1"
 schema_version = 1
 authors = ["Zandy"]
 description = "ZPTE 模板语言支持（php-template-engine 的 tree-sitter 语法与高亮）"
