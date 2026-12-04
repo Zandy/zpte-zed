@@ -100,15 +100,16 @@ launchctl setenv WASI_SDK_PATH /path/to/wasi-sdk-34.0-arm64-macos
 
 ## 对外分发
 
-本仓库当前托管于GitHub（外部用户不可达）。外部用户安装依赖
-**GitHub 公开仓**（待建）：
+本仓库主源为GitHub；**外部用户走 GitHub 公开仓**：
+`https://github.com/Zandy/zpte-zed`（grammar repository 已切至该地址）。
 
 - **正式渠道（规划中）**：GitHub 公开仓 → PR 至
   `zed-industries/extensions` 官方扩展市场——Zed 官方 CI 预编译
   grammar WASM，公网用户从 Zed 内置 Extensions 面板搜 `zpte` 一键
   安装，**无需 Rust、无需 wasi-sdk、零下载**。
-- **过渡渠道**：GitHub 公开仓克隆 → Install Dev Extension → 按本节
-  方法二/三解决 wasi-sdk 下载。
+- **过渡渠道**：`git clone https://github.com/Zandy/zpte-zed.git` →
+  Install Dev Extension 选 `extensions/zpte` → 按本节方法二/三解决
+  wasi-sdk 下载。
 - 公开后若机器无法访问 GitHub：把 `[grammars.zpte]` 的
   `repository` 改 `file:///本机路径` 或GitHub 地址即可（一行）。
 
