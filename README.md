@@ -17,6 +17,18 @@ ZPTE 的语义能力（诊断/补全/悬停/定义/大纲/折叠）由独立后�
 
 本 grammar 的价值：语法树结构高亮（TextMate/正则不可替代的嵌套与透传语义）。
 
+### 可选：LSP 语义着色（`as` / `with` 等）
+
+Zed 默认 `semantic_tokens: "off"`（仅 tree-sitter 着色）。要让
+`loop ... as ...`、`template ... with ...` 与 TextMate 版一致，开启叠加：
+
+```json
+"semantic_tokens": "combined"
+```
+
+zpte-language-server 0.3.1 起对 `as` / `with` 发标准 `keyword` token；
+`combined` 模式保留 tree-sitter 结构高亮并叠加语义着色。
+
 ## 仓库结构
 
 ```
@@ -135,3 +147,5 @@ launchctl setenv WASI_SDK_PATH /path/to/wasi-sdk-34.0-arm64-macos
 - php 块内容不嵌套 PHP 语法解析（透传节点）
 - 定界符为引擎默认形态（`<!--{ }-->` / `{ }` / `<!--{* *}-->`）；自定义定界符（`[% %]` 等）不在本语法范围
 - `{$var}` 输出表达式作为整体 token（不做 PHP 内部表达式结构化）
+- `as` / `with` 在参数体内作为表达式文本，tree-sitter 默认不单独着色；
+  需要与 TextMate 一致时开启 `"semantic_tokens": "combined"`（见上节）
