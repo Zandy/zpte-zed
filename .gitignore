@@ -6,3 +6,4 @@ tree-sitter-zpte/target/
 tree-sitter-zpte/pkg/
 *.log
 .DS_Store
+extensions/zpte/grammars/
