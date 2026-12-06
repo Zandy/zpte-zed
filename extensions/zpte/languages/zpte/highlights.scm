@@ -35,6 +35,17 @@
   "$" @operator)
 (output_expression) @variable
 
+; {|func:args|filter}（v1.19 函数输出——expression/filter_chain 共享
+;  output_expression/filter 捕获，此处补首字符 | 的操作符着色）
+(func_output
+  "|" @operator)
+
+; ICU 复数/选择块（v1.19：{$n, plural, 分支序列}——整块按嵌入文本着色，
+; 分支 { } 定界与 plural/select 关键字细分捕获）
+(icu_block) @embedded
+(icu_branch
+  ["{" "}"] @punctuation.special)
+
 ; 过滤器链
 (filter
   "|" @operator)
