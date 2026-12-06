@@ -1,6 +1,6 @@
 # zpte-zed — ZPTE 模板语言的 Zed 编辑器扩展
 
-[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.17.x 的编辑器支持项（E8）。
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.19.0 的编辑器支持项（E8）——已支持 v1.19 新语法：{\|函数输出} / ICU 复数选择块 / component/slot/embed 指令（扩展 0.3.0 起）。
 
 ## 推荐路径：ZPTE 的 IDE 支持以 LSP 为中心（业界标准）
 
