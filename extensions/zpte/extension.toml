@@ -20,6 +20,6 @@ language = "ZPTE"
 binary = { path = "../zpte-language-server/bin/zpte-lsp", arguments = [] }
 
 [grammars.zpte]
-repository = "https://github.com/Zandy/zpte-zed.git"
+repository = "https://github.com/zandy/zpte-zed.git"
 rev = "461aaaa9e7855cc389ada396ff85d84cd25b0c30"
 path = "tree-sitter-zpte"
