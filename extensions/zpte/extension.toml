@@ -19,6 +19,10 @@ name = "zpte-lsp"
 language = "ZPTE"
 binary = { path = "../zpte-language-server/bin/zpte-lsp", arguments = [] }
 
+# 代码片段（与 zpte-vscode 的 snippets/zpte.json 同源同步——28 条：
+# 指令骨架 + v1.19 新语法 {|}/ICU/component/slot）
+snippets = ["./snippets/zpte.json"]
+
 [grammars.zpte]
 repository = "https://github.com/zandy/zpte-zed.git"
 rev = "461aaaa9e7855cc389ada396ff85d84cd25b0c30"

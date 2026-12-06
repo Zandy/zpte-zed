@@ -1,0 +1,231 @@
+{
+  "if": {
+    "prefix": "zpte-if",
+    "body": [
+      "<!--{if ${1:条件}}-->",
+      "\t$0",
+      "<!--{/if}-->"
+    ],
+    "description": "if 条件块"
+  },
+  "if-else": {
+    "prefix": "zpte-ifelse",
+    "body": [
+      "<!--{if ${1:条件}}-->",
+      "\t$2",
+      "<!--{else}-->",
+      "\t$0",
+      "<!--{/if}-->"
+    ],
+    "description": "if-else 条件块"
+  },
+  "loop": {
+    "prefix": "zpte-loop",
+    "body": [
+      "<!--{loop \\$${1:rows} as \\$${2:row}}-->",
+      "\t$0",
+      "<!--{/loop}-->"
+    ],
+    "description": "loop 循环（$_zte_loop 元数据可用）"
+  },
+  "loop-else": {
+    "prefix": "zpte-loopelse",
+    "body": [
+      "<!--{loop \\$${1:rows} as \\$${2:row}}-->",
+      "\t$3",
+      "<!--{loop-else}-->",
+      "\t空态$0",
+      "<!--{/loop}-->"
+    ],
+    "description": "loop 循环含空态分支"
+  },
+  "foreach": {
+    "prefix": "zpte-foreach",
+    "body": [
+      "<!--{foreach \\$${1:rows} as \\$${2:k} => \\$${3:v}}-->",
+      "\t$0",
+      "<!--{/foreach}-->"
+    ],
+    "description": "foreach 循环"
+  },
+  "for": {
+    "prefix": "zpte-for",
+    "body": [
+      "<!--{for \\$${1:i}=0; \\$$1<${2:10}; \\$$1++}-->",
+      "\t$0",
+      "<!--{/for}-->"
+    ],
+    "description": "for 计数循环"
+  },
+  "switch": {
+    "prefix": "zpte-switch",
+    "body": [
+      "<!--{switch \\$${1:var}}-->",
+      "<!--{case ${2:'a'}}-->",
+      "\t$3",
+      "<!--{break-case}-->",
+      "<!--{default}-->",
+      "\t$0",
+      "<!--{/switch}-->"
+    ],
+    "description": "switch 分支块"
+  },
+  "trans": {
+    "prefix": "zpte-trans",
+    "body": "<!--{trans key=\"${1:key}\" count=\"\\$${2:n}\" zero=\"${3:无}\" one=\"${4:1 个}\" other=\"${5:%d 个}\"}-->",
+    "description": "trans 国际化（复数化）"
+  },
+  "trans-named": {
+    "prefix": "zpte-transnamed",
+    "body": "<!--{trans key=\"${1:key}\" ${2:name}=\"\\$${3:user}\"}-->",
+    "description": "trans 命名占位符"
+  },
+  "literal": {
+    "prefix": "zpte-literal",
+    "body": [
+      "<!--{literal}-->",
+      "$0",
+      "<!--{/literal}-->"
+    ],
+    "description": "literal 字面输出块（内容不编译）"
+  },
+  "autoescape": {
+    "prefix": "zpte-autoescape",
+    "body": [
+      "<!--{autoescape ${1|js,url,css,html|}}-->",
+      "\t$0",
+      "<!--{/autoescape}-->"
+    ],
+    "description": "autoescape 上下文转义块"
+  },
+  "template": {
+    "prefix": "zpte-template",
+    "body": "<!--{template ${1:child.htm}}-->",
+    "description": "template 包含子模板"
+  },
+  "template-with": {
+    "prefix": "zpte-templatewith",
+    "body": "<!--{template ${1:child.htm} with=[\"${2:k}\"=>\\$${3:v}]}-->",
+    "description": "template 包含并传参（作用域隔离）"
+  },
+  "extends": {
+    "prefix": "zpte-extends",
+    "body": [
+      "<!--{extends ${1:base.htm}}-->",
+      "<!--{block name=\"${2:content}\"}-->",
+      "\t$0",
+      "<!--{/block}-->"
+    ],
+    "description": "模板继承骨架"
+  },
+  "cache": {
+    "prefix": "zpte-cache",
+    "body": [
+      "<!--{cache key=\"${1:key}\" time=\"${2:300}\"}-->",
+      "\t$0",
+      "<!--{/cache}-->"
+    ],
+    "description": "片段缓存块"
+  },
+  "comment": {
+    "prefix": "zpte-comment",
+    "body": "<!--{* $0 *}-->",
+    "description": "模板注释（编译时移除）"
+  },
+  "icu-plural": {
+    "prefix": "zpte-icuplural",
+    "body": [
+      "{\\$${1:n}, plural, =0 {${2:暂无评论}} one {${3:1 条评论}} other {${4:# 条评论}}}"
+    ],
+    "description": "ICU 复数块（v1.19：CLDR 类别，other 必需）"
+  },
+  "icu-select": {
+    "prefix": "zpte-icuselect",
+    "body": [
+      "{\\$${1:level}, select, admin {${2:管理员视图}} editor {${3:编辑视图}} other {${4:访客视图}}}"
+    ],
+    "description": "ICU 选择块（v1.19：精确匹配分支）"
+  },
+  "func-output": {
+    "prefix": "zpte-func",
+    "body": [
+      "{|${1:phpversion}}"
+    ],
+    "description": "{| 函数输出（v1.19：任意 PHP callable）"
+  },
+  "func-output-args": {
+    "prefix": "zpte-funcargs",
+    "body": [
+      "{|${1:date}:${2:'Y-m-d'}}"
+    ],
+    "description": "{| 函数输出带参数（v1.19）"
+  },
+  "component": {
+    "prefix": "zpte-component",
+    "body": [
+      "<!--{component name=\"${1:card.htm}\" ${2:title=\"${3:标题}\"}}-->",
+      "\t${4:默认槽内容}",
+      "\t<!--{slot name=\"${5:foot}\"}-->${6:具名槽内容}<!--{/slot}-->",
+      "<!--{/component}-->"
+    ],
+    "description": "组件调用（component/slot 插件：attrs + 默认槽 + 具名槽）"
+  },
+  "slot": {
+    "prefix": "zpte-slot",
+    "body": [
+      "<!--{slot name=\"${1:foot}\"}-->${2:内容}<!--{/slot}-->"
+    ],
+    "description": "具名槽注入（组件消费方）"
+  },
+  "set": {
+    "prefix": "zpte-set",
+    "body": [
+      "<!--{set \\$${1:name} = ${2:value}}-->"
+    ],
+    "description": "变量赋值"
+  },
+  "macro": {
+    "prefix": "zpte-macro",
+    "body": [
+      "<!--{macro ${1:名称}(${2:\\$a, \\$b})}-->",
+      "\t${3:宏体}",
+      "<!--{/macro}-->",
+      "<!--{${1:名称}(值一, 值二)}-->"
+    ],
+    "description": "宏定义 + 调用（macros 插件）"
+  },
+  "block-parent": {
+    "prefix": "zpte-blockparent",
+    "body": [
+      "<!--{block ${1:名称}}-->",
+      "\t${2:覆盖内容}<!--{parent}-->",
+      "<!--{/block}-->"
+    ],
+    "description": "块覆盖（含 parent 继承父内容）"
+  },
+  "when": {
+    "prefix": "zpte-when",
+    "body": [
+      "<!--{when ${1:条件}}-->",
+      "\t$0",
+      "<!--{end-when}-->"
+    ],
+    "description": "when 条件块（when-directive 插件，v1.19 收录）"
+  },
+  "custom-loop": {
+    "prefix": "zpte-customloop",
+    "body": [
+      "<!--{custom-loop \\$${1:rows} as \\$${2:item}}-->",
+      "\t${3:\\$item|json}",
+      "<!--{/custom-loop}-->"
+    ],
+    "description": "自定义循环（自定义处理器 + 空态分支支持）"
+  },
+  "debug-bar": {
+    "prefix": "zpte-debugbar",
+    "body": [
+      "<!--{debug-bar}-->"
+    ],
+    "description": "调试栏（debug-bar 插件：编译/渲染耗时与统计）"
+  }
+}
