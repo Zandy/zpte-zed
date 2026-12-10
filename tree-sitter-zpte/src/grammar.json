@@ -38,6 +38,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "icu_block"
+          },
+          {
+            "type": "SYMBOL",
             "name": "html_text"
           }
         ]
@@ -124,7 +128,7 @@
             },
             {
               "type": "PATTERN",
-              "value": "\\{[^{$A-Ztnde\\n]"
+              "value": "\\{[^{$A-Ztnde\\n|]"
             },
             {
               "type": "PATTERN",
@@ -1039,6 +1043,42 @@
           "value": "directive_keyword"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "component"
+          },
+          "named": true,
+          "value": "directive_keyword"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "slot"
+          },
+          "named": true,
+          "value": "directive_keyword"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "embed"
+          },
+          "named": true,
+          "value": "directive_keyword"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "debug-bar"
+          },
+          "named": true,
+          "value": "directive_keyword"
+        },
+        {
           "type": "SYMBOL",
           "name": "custom_directive"
         }
@@ -1256,6 +1296,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "func_output"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "builtin_output"
               },
               {
@@ -1292,6 +1336,35 @@
         {
           "type": "STRING",
           "value": "$"
+        },
+        {
+          "type": "FIELD",
+          "name": "expression",
+          "content": {
+            "type": "SYMBOL",
+            "name": "output_expression"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "filter_chain"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "func_output": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "|"
         },
         {
           "type": "FIELD",
@@ -1543,6 +1616,10 @@
     {
       "type": "SYMBOL",
       "name": "fence_junk"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "icu_block"
     }
   ],
   "inline": [],

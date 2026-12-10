@@ -32,6 +32,10 @@ const DIRECTIVE_KEYWORDS = [
   "custom-loop", "when", "else-when", "end-when",
   "date-format", "debug-info", "seo_meta", "seo_og", "seo_jsonld",
   "macro", "call", "cache",
+  // 组件与槽（component 插件，v1.19.0；embed 为 component 同义指令）
+  "component", "slot", "embed",
+  // 可视化调试栏（debug-bar 插件，v1.19.0）
+  "debug-bar",
 ];
 
 // is 测试类型全集（对齐 data/zpte.json 的 isTypes 清单，共 11 种）
@@ -76,10 +80,16 @@ module.exports = grammar({
 
   extras: ($) => [/\s/],
 
-  // 外部扫描 token：栅栏三件 + fence_junk（栅栏外短跑行兜底）——
-  // 行首栅栏的行锚定语义 Rust regex 无法表达，由 src/scanner.c 承载；
+  // 外部扫描 token：栅栏三件 + fence_junk（栅栏外短跑行兜底）+ icu_block——
+  // 行首栅栏的行锚定语义与 ICU 块的形态探测/平衡消费由 src/scanner.c 承载；
   // 花括号判别（{}/{$}/{time}... vs 静态）仍由内部 html_text 承担
-  externals: ($) => [$.fence_open, $.fence_line, $.fence_close, $.fence_junk],
+  externals: ($) => [
+    $.fence_open,
+    $.fence_line,
+    $.fence_close,
+    $.fence_junk,
+    $.icu_block,
+  ],
 
   rules: {
     // 模板根节点：静态文本（html_text 分行段）与模板结构任意交错
@@ -93,6 +103,7 @@ module.exports = grammar({
           $.fence_junk,
           $.directive,
           $.output,
+          $.icu_block,
           $.html_text,
         ),
       ),
@@ -135,7 +146,7 @@ module.exports = grammar({
               /<!-[^-\n]/,        // '<!-' 后非 '--'：残缺注释前缀
               /<!--[^{*\n]/,      // '<!--' 后非 '{'/'*'：普通 HTML 注释
               /\{\{/,            // 双花括号字面（前端模板字符串等）
-              /\{[^{$A-Ztnde\n]/, // '{' 后非输出形态首字符（CSS/JS 花括号等）
+              /\{[^{$A-Ztnde\n|]/, // '{' 后非输出形态首字符（CSS/JS 花括号等；排除 | —— {|func} 函数输出走 func_output）
               // time 前缀规避
               /\{t[^i]/, /\{ti[^m]/, /\{tim[^e]/, /\{time[a-zA-Z0-9_]/,
               // now 前缀规避
@@ -282,7 +293,8 @@ module.exports = grammar({
       ),
 
     // ── 输出 ──
-    // {$expr|filter:arg} / {time} / {now} / {date "fmt"} / {echo expr} / {LANG key} / {CONST}
+    // {$expr|filter:arg} / {|func:arg|filter} / {time} / {now} / {date "fmt"} /
+    // {echo expr} / {LANG key} / {CONST}
     output: ($) =>
       prec(
         1,
@@ -290,6 +302,7 @@ module.exports = grammar({
           token("{"),
           choice(
             $.variable_output,
+            $.func_output,
             $.builtin_output,
             $.date_output,
             $.echo_output,
@@ -303,6 +316,16 @@ module.exports = grammar({
     // 变量输出：$ 后接 PHP 表达式 + 可选过滤器链
     variable_output: ($) =>
       seq("$", field("expression", $.output_expression), optional($.filter_chain)),
+
+    /**
+     * 函数输出（v1.19.0）：`{` 后紧跟 `|` 的调用形态。
+     * - 无参数：{|getcwd}；冒号参数：{|date:'Y-m-d'}；括号参数：{|trim("  abc  ")}
+     * - 静态方法：{|Helper::shout:'hi'}（命名空间 / 前导 \ 由 output_expression 直通承接）
+     * - 链首即过滤器链起点：{|str_repeat:'a', 3|upper|truncate:2}
+     * 体内空白容忍（{| getcwd | upper }）由 output_expression 的字符集天然覆盖。
+     */
+    func_output: ($) =>
+      seq("|", field("expression", $.output_expression), optional($.filter_chain)),
 
     // PHP 表达式直通（可含引号字符串，引号内的 | 不切断过滤器链）
     output_expression: ($) =>

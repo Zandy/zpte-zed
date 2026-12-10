@@ -24,6 +24,6 @@ binary = { path = "../zpte-language-server/bin/zpte-lsp", arguments = [] }
 snippets = ["./snippets/zpte.json"]
 
 [grammars.zpte]
-repository = "https://github.com/zandy/zpte-zed.git"
-rev = "461aaaa9e7855cc389ada396ff85d84cd25b0c30"
+repository = "https://github.com/Zandy/zpte-zed.git"
+rev = "main"
 path = "tree-sitter-zpte"

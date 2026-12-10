@@ -140,7 +140,7 @@ A<!--{* 这是注释内容 *}-->B
 ==================
 对象链与方法调用输出
 ==================
-{$_zte_loop->parent->index}{echo xxx($aaa, $bbb)}
+{$_zpte_loop->parent->index}{echo xxx($aaa, $bbb)}
 ---
 
 (template
@@ -150,3 +150,52 @@ A<!--{* 这是注释内容 *}-->B
   (output
     (echo_output
       (output_argument))))
+==================
+函数输出 {|…}（v1.19.0，无参 / 冒号参数 / 过滤器链）
+==================
+{|constant:'NAME'}{|str_repeat:'a', 3|upper|truncate:2}
+---
+
+(template
+  (output
+    (func_output
+      (output_expression)))
+  (output
+    (func_output
+      (output_expression)
+      (filter_chain
+        (filter
+          (filter_name
+            (identifier)))
+        (filter
+          (filter_name
+            (identifier))
+          (filter_args)))))
+)
+
+==================
+ICU plural 复数块（v1.19.0，精确档 + CLDR 类别 + # 占位）
+==================
+{$n, plural, =0 {零} one {1 项} other {# 项}}
+---
+
+(template
+  (icu_block)
+)
+
+==================
+ICU select 选择块与普通变量输出不互扰（v1.19.0）
+==================
+{$g, select, male {他} female {女士} other {TA}}{$var|upper}
+---
+
+(template
+  (icu_block)
+  (output
+    (variable_output
+      (output_expression)
+      (filter_chain
+        (filter
+          (filter_name
+            (identifier))))))
+)

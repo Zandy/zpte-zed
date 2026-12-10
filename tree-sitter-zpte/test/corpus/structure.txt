@@ -226,3 +226,58 @@ cache 片段缓存块（插件）
     (directive_end
       (directive_name
         (directive_keyword)))))
+==================
+组件与槽（component / slot，v1.19.0 component 插件）
+==================
+<!--{component name="alert.htm" type="danger"}-->磁盘不足！<!--{slot name="footer"}-->请清理<!--{/slot}--><!--{/component}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+)
+==================
+embed 同义指令与 debug-bar（v1.19.0）
+==================
+<!--{embed name="card.htm"}-->嵌入<!--{/embed}--><!--{debug-bar full}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+  (html_text)
+  (directive
+    (directive_end
+      (directive_name
+        (directive_keyword))))
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text))))
+)

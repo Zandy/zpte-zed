@@ -274,6 +274,32 @@
     }
   },
   {
+    "type": "func_output",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "output_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "filter_chain",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "is_test",
     "named": true,
     "fields": {
@@ -365,6 +391,10 @@
           "named": true
         },
         {
+          "type": "func_output",
+          "named": true
+        },
+        {
           "type": "lang_output",
           "named": true
         },
@@ -442,6 +472,10 @@
         },
         {
           "type": "html_text",
+          "named": true
+        },
+        {
+          "type": "icu_block",
           "named": true
         },
         {
@@ -583,6 +617,10 @@
   },
   {
     "type": "html_text",
+    "named": true
+  },
+  {
+    "type": "icu_block",
     "named": true
   },
   {

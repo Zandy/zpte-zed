@@ -30,9 +30,9 @@ if / elseif / else 条件块
         (directive_keyword)))))
 
 ==================
-loop 循环含 $_zte_loop 元数据输出
+loop 循环含 $_zpte_loop 元数据输出
 ==================
-<!--{loop $rows AS $r}-->{$_zte_loop->index}:{$r}<!--{/loop}-->
+<!--{loop $rows AS $r}-->{$_zpte_loop->index}:{$r}<!--{/loop}-->
 ---
 
 (template

@@ -114,21 +114,20 @@ and wasi-sdk (downloaded automatically by Zed).
 When Zed builds the grammar it downloads wasi-sdk (~300MB) from GitHub — in environments
 without direct access this fails with `Connection reset` (`resolving clang path`).
 
-**Users with a pre-downloaded wasi-sdk: Method 1 (recommended) — download wasi-sdk from
-the GitHub**
+**Method 1: place wasi-sdk into Zed's cache directory manually**
+
+Get wasi-sdk 34.0 (arm64-macos) through any channel that works for you, then:
 
 ```bash
-curl -L -o /tmp/wasi-sdk.tar.gz \
-  "http://github.com/Zandy/zpte-zed/releases/download/v0.2.0/wasi-sdk-34.0-arm64-macos.tar.gz"
 mkdir -p ~/Library/Application\ Support/Zed/extensions/build
-tar -xzf /tmp/wasi-sdk.tar.gz -C /tmp
+tar -xzf wasi-sdk-34.0-arm64-macos.tar.gz -C /tmp
 mv /tmp/wasi-sdk-34.0-arm64-macos ~/Library/Application\ Support/Zed/extensions/build/wasi-sdk
 # then install the dev extension as usual — Zed detects the 34.0 cache and skips the download
 ```
 
 **Public-internet users**: see the "Distribution" section below —
 the official channel is the Zed extension marketplace (precompiled distribution, zero
-wasi-sdk); during the transition, use the GitHub mirror repo + bring your own wasi-sdk
+wasi-sdk); during the transition, bring your own wasi-sdk
 (Method 2) or a proxy.
 
 **Method 2: the `WASI_SDK_PATH` environment variable (official Zed mechanism)**
@@ -145,9 +144,9 @@ needed.
 
 ## Distribution
 
-This repository's primary source is the GitHub; **external users should use the
-public GitHub repo**: `https://github.com/Zandy/zpte-zed` (the grammar repository has been
-switched to that address).
+This repository is hosted on GitHub: `https://github.com/Zandy/zpte-zed`.
+The grammar is built from the `tree-sitter-zpte` directory of this repo (see
+`[grammars.zpte]` in `extensions/zpte/extension.toml`).
 
 - **Official channel (planned)**: public GitHub repo → PR to the
   `zed-industries/extensions` official extension marketplace — Zed's official CI
