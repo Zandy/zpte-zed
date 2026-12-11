@@ -5,7 +5,7 @@ English | [中文](#zpte-zed--zpte-模板语言的-zed-编辑器扩展)
 [ZPTE](../php-template-engine) is the template language of the Zandy_Template template engine
 (`<!--{if $x}-->…<!--{/if}-->` logic tags + `{$var|filter}` output). This repository provides
 syntax highlighting for the **Zed editor**, corresponding to editor-support item (E8) of
-engine v1.19.0 — the v1.19 new syntax is already supported: {\|function output} / ICU
+engine v1.19.0+ (v1.20.x adds no new directives) — the v1.19 new syntax is already supported: {\|function output} / ICU
 plural & select blocks / component/slot/embed directives (since extension 0.3.0).
 
 ## Recommended path: ZPTE's IDE support is LSP-centric (the industry standard)
@@ -17,7 +17,7 @@ Neovim / Zed all support LSP natively). This repository's tree-sitter grammar is
 — for semantic capabilities, configure LSP:
 
 ```json
-// Zed settings.json (langauge_servers pointing to zpte-lsp)
+// Zed settings.json (language_servers pointing to zpte-lsp)
 "languages": { "ZPTE": { "language_servers": ["zpte-lsp"] } },
 "language_servers": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
 ```
@@ -109,7 +109,7 @@ tree-sitter parse demo.zpte   # syntax tree preview of any template file
 Building the grammar requires Rust (wasm32-wasip2 target, installed automatically by Zed)
 and wasi-sdk (downloaded automatically by Zed).
 
-### Installing without direct GitHub access (wasi-sdk mirror)
+### Installing without direct GitHub access
 
 When Zed builds the grammar it downloads wasi-sdk (~300MB) from GitHub — in environments
 without direct access this fails with `Connection reset` (`resolving clang path`).
@@ -119,6 +119,7 @@ without direct access this fails with `Connection reset` (`resolving clang path`
 Get wasi-sdk 34.0 (arm64-macos) through any channel that works for you, then:
 
 ```bash
+# place the tarball here (or adjust the path below)
 mkdir -p ~/Library/Application\ Support/Zed/extensions/build
 tar -xzf wasi-sdk-34.0-arm64-macos.tar.gz -C /tmp
 mv /tmp/wasi-sdk-34.0-arm64-macos ~/Library/Application\ Support/Zed/extensions/build/wasi-sdk
@@ -157,7 +158,7 @@ The grammar is built from the `tree-sitter-zpte` directory of this repo (see
   Install Dev Extension pointing at `extensions/zpte` → resolve the wasi-sdk download
   with Method 2/3 from this section.
 - If machines cannot reach GitHub after publication: change `[grammars.zpte]`'s
-  `repository` to a `file:///local path` or the GitHub address (one line).
+  `repository` to a `file:///local path` (one line).
 
 ## Highlight mapping
 
@@ -194,7 +195,7 @@ The grammar is built from the `tree-sitter-zpte` directory of this repo (see
 
 # zpte-zed — ZPTE 模板语言的 Zed 编辑器扩展
 
-[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.19.0 的编辑器支持项（E8）——已支持 v1.19 新语法：{\|函数输出} / ICU 复数选择块 / component/slot/embed 指令（扩展 0.3.0 起）。
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.19.0+ 的编辑器支持项（E8；v1.20.x 无新增指令）——已支持 v1.19 新语法：{\|函数输出} / ICU 复数选择块 / component/slot/embed 指令（扩展 0.3.0 起）。
 
 ## 推荐路径：ZPTE 的 IDE 支持以 LSP 为中心（业界标准）
 
@@ -204,7 +205,7 @@ ZPTE 的语义能力（诊断/补全/悬停/定义/大纲/折叠）由独立后�
 （Zed 无 grammar 即无着色）——语义能力请配置 LSP：
 
 ```json
-// Zed settings.json（langauge_servers 指到 zpte-lsp）
+// Zed settings.json（language_servers 指到 zpte-lsp）
 "languages": { "ZPTE": { "language_servers": ["zpte-lsp"] } },
 "language_servers": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
 ```
@@ -274,24 +275,23 @@ tree-sitter parse demo.zpte   # 任意模板文件的语法树预览
 
 编译 grammar 需 Rust（wasm32-wasip2 目标，Zed 会自动安装）与 wasi-sdk（Zed 自动下载）。
 
-### 无 GitHub 直连环境的安装（wasi-sdk 镜像）
+### 无 GitHub 直连环境的安装
 
 Zed 编译 grammar 时会从 GitHub 下载 wasi-sdk（约 300MB）——无直连环境会
 `Connection reset` 失败（`resolving clang path`）。
 
-**用户（可访问GitHub）：方法一（推荐）——从 GitHub下载 wasi-sdk**
+**方法一（推荐）：使用本机已有的 wasi-sdk 34.0 缓存**
 
 ```bash
-curl -L -o /tmp/wasi-sdk.tar.gz \
-  "http://github.com/Zandy/zpte-zed/releases/download/v0.2.0/wasi-sdk-34.0-arm64-macos.tar.gz"
+# 已有 wasi-sdk-34.0 压缩包时（任意来源；放当前目录或改下面路径），解压到 Zed 编译缓存位
 mkdir -p ~/Library/Application\ Support/Zed/extensions/build
-tar -xzf /tmp/wasi-sdk.tar.gz -C /tmp
+tar -xzf wasi-sdk-34.0-arm64-macos.tar.gz -C /tmp
 mv /tmp/wasi-sdk-34.0-arm64-macos ~/Library/Application\ Support/Zed/extensions/build/wasi-sdk
 # 之后正常安装 dev extension——Zed 检测到 34.0 缓存即跳过下载
 ```
 
-**公网用户（无法访问GitHub）**：见下节「对外分发」——正式渠道是
-Zed 官方扩展市场（预编译分发，零 wasi-sdk）；过渡期走 GitHub 镜像仓 +
+**公网用户**：见下节「对外分发」——正式渠道是
+Zed 官方扩展市场（预编译分发，零 wasi-sdk）；过渡期走 GitHub 公开仓 +
 自备 wasi-sdk（方法二）或代理。
 
 **方法二：`WASI_SDK_PATH` 环境变量（Zed 官方机制）**
@@ -307,7 +307,7 @@ launchctl setenv WASI_SDK_PATH /path/to/wasi-sdk-34.0-arm64-macos
 
 ## 对外分发
 
-本仓库主源为GitHub；**外部用户走 GitHub 公开仓**：
+本仓库以 GitHub 公开仓为主源与发行渠道：
 `https://github.com/Zandy/zpte-zed`（grammar repository 已切至该地址）。
 
 - **正式渠道（规划中）**：GitHub 公开仓 → PR 至
@@ -318,7 +318,7 @@ launchctl setenv WASI_SDK_PATH /path/to/wasi-sdk-34.0-arm64-macos
   Install Dev Extension 选 `extensions/zpte` → 按本节方法二/三解决
   wasi-sdk 下载。
 - 公开后若机器无法访问 GitHub：把 `[grammars.zpte]` 的
-  `repository` 改 `file:///本机路径` 或GitHub 地址即可（一行）。
+  `repository` 改 `file:///本机路径` 即可（一行）。
 
 ## 高亮映射
 
