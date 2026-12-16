@@ -1073,6 +1073,15 @@
           "type": "ALIAS",
           "content": {
             "type": "STRING",
+            "value": "props"
+          },
+          "named": true,
+          "value": "directive_keyword"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
             "value": "debug-bar"
           },
           "named": true,
@@ -1211,7 +1220,39 @@
               "value": -1,
               "content": {
                 "type": "PATTERN",
-                "value": "[^i}{-]+"
+                "value": "\"[^{}\"\\\\]*(\\\\.[^{}\"\\\\]*)*\""
+              }
+            },
+            {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "'[^{}'\\\\]*(\\\\.[^{}'\\\\]*)*'"
+              }
+            },
+            {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "[^i}{'\\\"-]+"
+              }
+            },
+            {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "\""
+              }
+            },
+            {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "'"
               }
             },
             {
@@ -1236,6 +1277,14 @@
               "content": {
                 "type": "PATTERN",
                 "value": "i"
+              }
+            },
+            {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "--+"
               }
             },
             {

@@ -56,6 +56,7 @@ include / include_once 文件包含
         (directive_keyword))
       (directive_args
         (arg_text))))
+  (fence_junk)
   (directive
     (directive_start
       (directive_name
@@ -77,6 +78,7 @@ extends 继承与 block / parent
         (directive_keyword))
       (directive_args
         (arg_text))))
+  (fence_junk)
   (directive
     (directive_start
       (directive_name
@@ -114,6 +116,7 @@ macro 宏定义与 call 调用
     (directive_end
       (directive_name
         (directive_keyword))))
+  (fence_junk)
   (html_text)
   (directive
     (directive_start
@@ -188,6 +191,9 @@ HTML 静态文本与 CSS 花括号不误吞
 
 (template
   (html_text)
+  (fence_junk)
+  (html_text)
+  (fence_junk)
   (output
     (const_output
       (const_name))))

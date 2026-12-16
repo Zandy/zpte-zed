@@ -1,0 +1,6 @@
+<!--{component name="slow.htm" cache="60" cache-key="a--b" cache-tags="a,b" defer}-->
+慢内容
+<!--{/component}-->
+<!--{props title="默认" count:int="0" kind:required}-->
+<!--{for $i = 10; $i > 0; $i--}-->{$i}<!--{/for}-->
+<!--{trans key="count is empty"}-->

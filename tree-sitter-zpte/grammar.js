@@ -34,6 +34,8 @@ const DIRECTIVE_KEYWORDS = [
   "macro", "call", "cache",
   // 组件与槽（component 插件，v1.19.0；embed 为 component 同义指令）
   "component", "slot", "embed",
+  // 组件属性契约（component 插件，v1.21.2：默认值/类型/必填校验）
+  "props",
   // 可视化调试栏（debug-bar 插件，v1.19.0）
   "debug-bar",
 ];
@@ -273,6 +275,10 @@ module.exports = grammar({
      * 参数文本片段（PHP 表达式直通）。
      * 前缀分解规则避开 -}--> 与 }--> 终止符；is 前缀用整词守卫规避
      * （island / issue 归文本，裸 is 让位给 is_test 关键字）。
+     * 引号字符串整段消费：字符串内的 is / -- 不暴露给 is_test 或连字符规则
+     * （cache-key="a--b"、title="count is empty" 均不误判/不 ERROR）；
+     * 字符串规则在 '{' 前止步（让位给嵌套输出 {$var}，如 seo_meta title="{$t}"），
+     * 此时字符串边界由孤立引号规则承接。
      * 右结合：连续文本片段归入同一 arg_text 节点
      * （消除与 directive_args 外层 repeat 的归约歧义）。
      */
@@ -280,10 +286,15 @@ module.exports = grammar({
       prec.right(
         repeat1(
           choice(
-            prec(-1, /[^i}{-]+/),      // 普通字符段（不含 i、{、}、-）
+            prec(-1, /"[^{}"\\]*(\\.[^{}"\\]*)*"/), // 双引号字符串（屏蔽内部 is/--；让位 { 输出）
+            prec(-1, /'[^{}'\\]*(\\.[^{}'\\]*)*'/), // 单引号字符串
+            prec(-1, /[^i}{'\"-]+/),   // 普通字符段（不含 i、{、}、-、引号）
+            prec(-1, /"/),             // 孤立双引号（字符串含 { 输出时边界）
+            prec(-1, /'/),             // 孤立单引号
             prec(-1, /i[^s}{-]/),      // i 不构成 is
             prec(-1, /is[a-zA-Z0-9_]/), // is + 词字符（island / issue 等）
             prec(-1, /i/),             // 孤立 i 兜底（如 $i++、$i-1）
+            prec(-1, /--+/),           // 连续 '-'（$i--、a--b 递减/字面连字符）
             prec(-1, /-[^}{-]/),       // '-' 不构成 '-}-->'
             prec(-1, /-}[^-]/),
             prec(-1, /-}-[^-]/),

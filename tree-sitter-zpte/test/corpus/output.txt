@@ -11,6 +11,8 @@
     (variable_output
       (output_expression)))
   (html_text)
+  (fence_junk)
+  (html_text)
   (output
     (variable_output
       (output_expression)
@@ -121,6 +123,7 @@ echo 表达式与 date 格式化
   (output
     (echo_output
       (output_argument)))
+  (fence_junk)
   (output
     (date_output
       (output_argument))))

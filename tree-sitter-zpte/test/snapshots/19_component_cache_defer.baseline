@@ -1,0 +1,43 @@
+(template [0, 0] - [6, 0]
+  (directive [0, 0] - [0, 85]
+    (directive_start [0, 0] - [0, 85]
+      name: (directive_name [0, 5] - [0, 14]
+        (directive_keyword [0, 5] - [0, 14]))
+      args: (directive_args [0, 14] - [0, 81]
+        (arg_text [0, 14] - [0, 81]))))
+  (fence_junk [0, 85] - [1, 0])
+  (html_text [1, 0] - [1, 9])
+  (fence_junk [1, 9] - [2, 0])
+  (directive [2, 0] - [2, 19]
+    (directive_end [2, 0] - [2, 19]
+      name: (directive_name [2, 6] - [2, 15]
+        (directive_keyword [2, 6] - [2, 15]))))
+  (fence_junk [2, 19] - [3, 0])
+  (directive [3, 0] - [3, 57]
+    (directive_start [3, 0] - [3, 57]
+      name: (directive_name [3, 5] - [3, 10]
+        (directive_keyword [3, 5] - [3, 10]))
+      args: (directive_args [3, 10] - [3, 53]
+        (arg_text [3, 10] - [3, 53]))))
+  (fence_junk [3, 57] - [4, 0])
+  (directive [4, 0] - [4, 34]
+    (directive_start [4, 0] - [4, 34]
+      name: (directive_name [4, 5] - [4, 8]
+        (directive_keyword [4, 5] - [4, 8]))
+      args: (directive_args [4, 8] - [4, 30]
+        (arg_text [4, 8] - [4, 30]))))
+  (output [4, 34] - [4, 38]
+    (variable_output [4, 35] - [4, 37]
+      expression: (output_expression [4, 36] - [4, 37])))
+  (directive [4, 38] - [4, 51]
+    (directive_end [4, 38] - [4, 51]
+      name: (directive_name [4, 44] - [4, 47]
+        (directive_keyword [4, 44] - [4, 47]))))
+  (fence_junk [4, 51] - [5, 0])
+  (directive [5, 0] - [5, 35]
+    (directive_start [5, 0] - [5, 35]
+      name: (directive_name [5, 5] - [5, 10]
+        (directive_keyword [5, 5] - [5, 10]))
+      args: (directive_args [5, 10] - [5, 31]
+        (arg_text [5, 10] - [5, 31]))))
+  (fence_junk [5, 35] - [6, 0]))

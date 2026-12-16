@@ -5,8 +5,8 @@ English | [中文](#zpte-zed--zpte-模板语言的-zed-编辑器扩展)
 [ZPTE](../php-template-engine) is the template language of the Zandy_Template template engine
 (`<!--{if $x}-->…<!--{/if}-->` logic tags + `{$var|filter}` output). This repository provides
 syntax highlighting for the **Zed editor**, corresponding to editor-support item (E8) of
-engine v1.19.0+ (v1.20.x adds no new directives) — the v1.19 new syntax is already supported: {\|function output} / ICU
-plural & select blocks / component/slot/embed directives (since extension 0.3.0).
+engine v1.22.0 — the v1.19+ new syntax is already supported: {\|function output} / ICU
+plural & select blocks / component/slot/embed/props directives / component cache & defer attributes (since extension 0.3.0).
 
 ## Recommended path: ZPTE's IDE support is LSP-centric (the industry standard)
 
@@ -17,9 +17,9 @@ Neovim / Zed all support LSP natively). This repository's tree-sitter grammar is
 — for semantic capabilities, configure LSP:
 
 ```json
-// Zed settings.json (language_servers pointing to zpte-lsp)
+// Zed settings.json (the "lsp" key configures the zpte-lsp binary)
 "languages": { "ZPTE": { "language_servers": ["zpte-lsp"] } },
-"language_servers": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
+"lsp": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
 ```
 
 What this grammar adds: syntax-tree structural highlighting (nesting and pass-through
@@ -46,7 +46,7 @@ zpte-zed/
 ├── tree-sitter-zpte/           # tree-sitter grammar (Rust/JS crate form)
 │   ├── grammar.js              # grammar definition (single source of truth)
 │   ├── package.json            # npm-form metadata (tree-sitter-cli scripts)
-│   └── test/corpus/            # corpus tests (logic / output / structure, 25 cases in 3 groups)
+│   └── test/corpus/            # corpus tests (logic / output / structure, 34 cases in 3 groups)
 ├── extensions/zpte/            # Zed extension directory (dev extension install target)
 │   ├── extension.toml          # extension manifest (id/version/grammar registration)
 │   └── languages/zpte/
@@ -66,8 +66,11 @@ sources:
   switch/case/break-case/break-default/default/break/continue, php, literal, set, template,
   include/include_once, autoescape, trans, extends/block/parent, custom-loop,
   when/else-when/end-when, date-format, debug-info, seo_meta/seo_og/seo_jsonld, macro/call,
-  cache) + the `-` whitespace-trim modifier + a fallback for unknown/plugin-custom
+  cache, component/slot/embed/props, debug-bar) + the `-` whitespace-trim modifier +
+  a fallback for unknown/plugin-custom
   directives
+- **Component attributes**: `cache`/`cache-key`/`cache-tags`/`defer` on `component`/`embed`
+  (passed through as argument text; `cache-key="a--b"` and bare `defer` included)
 - **Output**: `{$expr}`, `{time}`, `{now}`, `{date "fmt"}`, `{echo expr}`, `{LANG key}`,
   `{CONST}`, filter chains `|filter:param` (quoted parameters included)
 - **is tests**: `is [not] empty/null/array/object/int/string/bool/float/numeric/callable/scalar`
@@ -195,7 +198,7 @@ The grammar is built from the `tree-sitter-zpte` directory of this repo (see
 
 # zpte-zed — ZPTE 模板语言的 Zed 编辑器扩展
 
-[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.19.0+ 的编辑器支持项（E8；v1.20.x 无新增指令）——已支持 v1.19 新语法：{\|函数输出} / ICU 复数选择块 / component/slot/embed 指令（扩展 0.3.0 起）。
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Zed 编辑器**提供语法高亮支持，对应引擎 v1.22.0 的编辑器支持项（E8）——已支持 v1.19+ 新语法：{\|函数输出} / ICU 复数选择块 / component/slot/embed/props 指令 / 组件 cache & defer 属性（扩展 0.3.0 起）。
 
 ## 推荐路径：ZPTE 的 IDE 支持以 LSP 为中心（业界标准）
 
@@ -205,9 +208,9 @@ ZPTE 的语义能力（诊断/补全/悬停/定义/大纲/折叠）由独立后�
 （Zed 无 grammar 即无着色）——语义能力请配置 LSP：
 
 ```json
-// Zed settings.json（language_servers 指到 zpte-lsp）
+// Zed settings.json（"lsp" 键配置 zpte-lsp 二进制）
 "languages": { "ZPTE": { "language_servers": ["zpte-lsp"] } },
-"language_servers": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
+"lsp": { "zpte-lsp": { "binary": { "path": "/path/to/zpte-language-server/bin/zpte-lsp" } } }
 ```
 
 本 grammar 的价值：语法树结构高亮（TextMate/正则不可替代的嵌套与透传语义）。
@@ -231,7 +234,7 @@ zpte-zed/
 ├── tree-sitter-zpte/          # tree-sitter 语法（Rust/JS crate 形态）
 │   ├── grammar.js             # 语法定义（唯一真源）
 │   ├── package.json           # npm 形态元数据（tree-sitter-cli 脚本）
-│   └── test/corpus/           # 语料测试（logic / output / structure 三组 25 例）
+│   └── test/corpus/           # 语料测试（logic / output / structure 三组 34 例）
 ├── extensions/zpte/           # Zed 扩展目录（dev extension 安装目标）
 │   ├── extension.toml         # 扩展清单（id/版本/grammar 注册）
 │   └── languages/zpte/
@@ -245,7 +248,8 @@ zpte-zed/
 
 以 `php-template-engine/docs/syntax.md` 与 `zpte-vscode/server/data/zpte.json` 为数据源：
 
-- **逻辑标签**：`<!--{…}-->` 定界符 + 全部指令名（if/elseif/else、loop/foreach/for 及 -else 变体、switch/case/break-case/break-default/default/break/continue、php、literal、set、template、include/include_once、autoescape、trans、extends/block/parent、custom-loop、when/else-when/end-when、date-format、debug-info、seo_meta/seo_og/seo_jsonld、macro/call、cache）+ `-` 空白修剪修饰符 + 未知/插件自定义指令兜底
+- **逻辑标签**：`<!--{…}-->` 定界符 + 全部指令名（if/elseif/else、loop/foreach/for 及 -else 变体、switch/case/break-case/break-default/default/break/continue、php、literal、set、template、include/include_once、autoescape、trans、extends/block/parent、custom-loop、when/else-when/end-when、date-format、debug-info、seo_meta/seo_og/seo_jsonld、macro/call、cache、component/slot/embed/props、debug-bar）+ `-` 空白修剪修饰符 + 未知/插件自定义指令兜底
+- **组件属性**：component/embed 的 `cache`/`cache-key`/`cache-tags`/`defer`（作为参数文本透传；含 `cache-key="a--b"` 与裸 `defer`）
 - **输出**：`{$expr}`、`{time}`、`{now}`、`{date "fmt"}`、`{echo expr}`、`{LANG key}`、`{CONST}`，过滤器链 `|filter:param`（含引号参数）
 - **is 测试**：`is [not] empty/null/array/object/int/string/bool/float/numeric/callable/scalar`（11 种类型结构化解析，island/issue 等普通词不误判）
 - **模板注释**：`<!--{* … *}-->`

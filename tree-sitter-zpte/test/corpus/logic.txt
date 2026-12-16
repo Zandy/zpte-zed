@@ -210,6 +210,7 @@ A   <!--{-if $a}-->X<!--{-/if-}--> B
     (directive_end
       (directive_name
         (directive_keyword))))
+  (fence_junk)
   (html_text))
 
 ==================
