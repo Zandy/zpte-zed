@@ -247,3 +247,89 @@ A   <!--{-if $a}-->X<!--{-/if-}--> B
     (directive_end
       (directive_name
         (directive_keyword)))))
+
+==================
+双引号字符串内的右花括号与 is 类型保持字面文本
+==================
+<!--{trans key="a} is empty"}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)))))
+
+==================
+双引号字符串插值后的 is 类型保持字面文本
+==================
+<!--{trans key="a {$x} is empty"}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (output
+          (variable_output
+            (output_expression)))
+        (arg_text)))))
+
+==================
+单引号字符串内的 is 类型保持字面文本
+==================
+<!--{trans key='count is empty'}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)))))
+
+==================
+单引号字符串插值后的 is 类型保持字面文本
+==================
+<!--{trans key='a {$x} is empty'}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (output
+          (variable_output
+            (output_expression)))
+        (arg_text)))))
+
+==================
+字符串多次插值之间的 is 类型保持字面文本
+==================
+<!--{trans key="a {$x} is empty {$y} is null"}-->
+---
+
+(template
+  (directive
+    (directive_start
+      (directive_name
+        (directive_keyword))
+      (directive_args
+        (arg_text)
+        (output
+          (variable_output
+            (output_expression)))
+        (arg_text)
+        (output
+          (variable_output
+            (output_expression)))
+        (arg_text)))))

@@ -1117,6 +1117,14 @@
           {
             "type": "SYMBOL",
             "name": "output"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_double_quoted_arg_string"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_single_quoted_arg_string"
           }
         ]
       }
@@ -1207,7 +1215,255 @@
         ]
       }
     },
+    "_double_quoted_arg_string": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_double_arg_prefix"
+            },
+            "named": true,
+            "value": "arg_text"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "output"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_double_arg_middle"
+                      },
+                      "named": true,
+                      "value": "arg_text"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "output"
+                }
+              ]
+            }
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_double_arg_suffix"
+            },
+            "named": true,
+            "value": "arg_text"
+          }
+        ]
+      }
+    },
+    "_double_arg_prefix": {
+      "type": "PREC_RIGHT",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_arg_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_double_arg_start"
+          }
+        ]
+      }
+    },
+    "_double_arg_start": {
+      "type": "PATTERN",
+      "value": "\"[^{\"\\\\]*(\\\\.[^{\"\\\\]*)*"
+    },
+    "_double_arg_middle": {
+      "type": "PATTERN",
+      "value": "(\\\\.|[^\"\\\\{])+"
+    },
+    "_double_arg_suffix": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_double_arg_end"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_arg_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "_double_arg_end": {
+      "type": "PATTERN",
+      "value": "(\\\\.|[^\"\\\\{])*\""
+    },
+    "_single_quoted_arg_string": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_single_arg_prefix"
+            },
+            "named": true,
+            "value": "arg_text"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "output"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_single_arg_middle"
+                      },
+                      "named": true,
+                      "value": "arg_text"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "output"
+                }
+              ]
+            }
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_single_arg_suffix"
+            },
+            "named": true,
+            "value": "arg_text"
+          }
+        ]
+      }
+    },
+    "_single_arg_prefix": {
+      "type": "PREC_RIGHT",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_arg_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_single_arg_start"
+          }
+        ]
+      }
+    },
+    "_single_arg_start": {
+      "type": "PATTERN",
+      "value": "'[^{'\\\\]*(\\\\.[^{'\\\\]*)*"
+    },
+    "_single_arg_middle": {
+      "type": "PATTERN",
+      "value": "(\\\\.|[^'\\\\{])+"
+    },
+    "_single_arg_suffix": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_single_arg_end"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_arg_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "_single_arg_end": {
+      "type": "PATTERN",
+      "value": "(\\\\.|[^'\\\\{])*'"
+    },
     "arg_text": {
+      "type": "SYMBOL",
+      "name": "_arg_text"
+    },
+    "_arg_text": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -1220,7 +1476,7 @@
               "value": -1,
               "content": {
                 "type": "PATTERN",
-                "value": "\"[^{}\"\\\\]*(\\\\.[^{}\"\\\\]*)*\""
+                "value": "\"[^{\"\\\\]*(\\\\.[^{\"\\\\]*)*\""
               }
             },
             {
@@ -1228,7 +1484,7 @@
               "value": -1,
               "content": {
                 "type": "PATTERN",
-                "value": "'[^{}'\\\\]*(\\\\.[^{}'\\\\]*)*'"
+                "value": "'[^{'\\\\]*(\\\\.[^{'\\\\]*)*'"
               }
             },
             {

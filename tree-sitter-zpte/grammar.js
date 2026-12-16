@@ -261,7 +261,15 @@ module.exports = grammar({
      * - 输出 {$var} 可嵌套在参数内（如 seo_meta title="{$t}"）
      */
     directive_args: ($) =>
-      repeat1(choice($.is_test, $.arg_text, $.output)),
+      repeat1(
+        choice(
+          $.is_test,
+          $.arg_text,
+          $.output,
+          $._double_quoted_arg_string,
+          $._single_quoted_arg_string,
+        ),
+      ),
 
     // is 测试：is [not] <类型>；主语（$var / $var['k']）留在前置 arg_text 文本中
     is_test: ($) =>
@@ -272,22 +280,71 @@ module.exports = grammar({
       prec(1, choice(...IS_TYPES)),
 
     /**
+     * 含插值的引号字符串：显式保持开引号到闭引号的词法上下文。
+     * 前缀 / 中间段 / 后缀仍别名为 arg_text，保持既有平坦语法树；
+     * 字符串内的 is 类型与右花括号只能由字符串片段消费，不进入 is_test。
+     */
+    _double_quoted_arg_string: ($) =>
+      prec(
+        1,
+        seq(
+          alias($._double_arg_prefix, $.arg_text),
+          $.output,
+          repeat(
+            seq(
+              optional(alias($._double_arg_middle, $.arg_text)),
+              $.output,
+            ),
+          ),
+          alias($._double_arg_suffix, $.arg_text),
+        ),
+      ),
+    _double_arg_prefix: ($) =>
+      prec.right(1, seq(optional($._arg_text), $._double_arg_start)),
+    _double_arg_start: ($) => /"[^{"\\]*(\\.[^{"\\]*)*/,
+    _double_arg_middle: ($) => /(\\.|[^"\\{])+/,
+    _double_arg_suffix: ($) =>
+      prec.right(seq($._double_arg_end, optional($._arg_text))),
+    _double_arg_end: ($) => /(\\.|[^"\\{])*"/,
+
+    _single_quoted_arg_string: ($) =>
+      prec(
+        1,
+        seq(
+          alias($._single_arg_prefix, $.arg_text),
+          $.output,
+          repeat(
+            seq(
+              optional(alias($._single_arg_middle, $.arg_text)),
+              $.output,
+            ),
+          ),
+          alias($._single_arg_suffix, $.arg_text),
+        ),
+      ),
+    _single_arg_prefix: ($) =>
+      prec.right(1, seq(optional($._arg_text), $._single_arg_start)),
+    _single_arg_start: ($) => /'[^{'\\]*(\\.[^{'\\]*)*/,
+    _single_arg_middle: ($) => /(\\.|[^'\\{])+/,
+    _single_arg_suffix: ($) =>
+      prec.right(seq($._single_arg_end, optional($._arg_text))),
+    _single_arg_end: ($) => /(\\.|[^'\\{])*'/,
+
+    /**
      * 参数文本片段（PHP 表达式直通）。
      * 前缀分解规则避开 -}--> 与 }--> 终止符；is 前缀用整词守卫规避
      * （island / issue 归文本，裸 is 让位给 is_test 关键字）。
-     * 引号字符串整段消费：字符串内的 is / -- 不暴露给 is_test 或连字符规则
-     * （cache-key="a--b"、title="count is empty" 均不误判/不 ERROR）；
-     * 字符串规则在 '{' 前止步（让位给嵌套输出 {$var}，如 seo_meta title="{$t}"），
-     * 此时字符串边界由孤立引号规则承接。
+     * 无插值引号字符串整段消费，字符串内的 is / -- / } 不暴露给外层规则。
      * 右结合：连续文本片段归入同一 arg_text 节点
      * （消除与 directive_args 外层 repeat 的归约歧义）。
      */
-    arg_text: ($) =>
+    arg_text: ($) => $._arg_text,
+    _arg_text: ($) =>
       prec.right(
         repeat1(
           choice(
-            prec(-1, /"[^{}"\\]*(\\.[^{}"\\]*)*"/), // 双引号字符串（屏蔽内部 is/--；让位 { 输出）
-            prec(-1, /'[^{}'\\]*(\\.[^{}'\\]*)*'/), // 单引号字符串
+            prec(-1, /"[^{"\\]*(\\.[^{"\\]*)*"/), // 双引号字符串（让位未转义的 { 输出）
+            prec(-1, /'[^{'\\]*(\\.[^{'\\]*)*'/), // 单引号字符串
             prec(-1, /[^i}{'\"-]+/),   // 普通字符段（不含 i、{、}、-、引号）
             prec(-1, /"/),             // 孤立双引号（字符串含 { 输出时边界）
             prec(-1, /'/),             // 孤立单引号
