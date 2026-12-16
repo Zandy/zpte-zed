@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-zpte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ZPTE 模板语言的 tree-sitter 语法（供 Zed 扩展与通用解析使用）",
   "main": "grammar.js",
   "keywords": [
