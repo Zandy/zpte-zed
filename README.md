@@ -95,8 +95,10 @@ or `brew install tree-sitter` all work):
 cd tree-sitter-zpte
 tree-sitter generate
 tree-sitter test          # all corpus cases passing = the grammar is correct
-tree-sitter parse demo.zpte   # syntax tree preview of any template file
+tree-sitter parse demo.zpte.htm   # syntax tree preview of any template file
 ```
+
+Template suffix recommendation: **`.zpte.htm`** is recommended for new templates (previewable directly as HTML in a browser, with a dedicated file type); **`.zpte`** is also supported for pure IDE projects; plain `.htm` is kept for compatibility and is not taken over by the extension.
 
 ### Install as a Zed dev extension
 
@@ -267,8 +269,10 @@ zpte-zed/
 cd tree-sitter-zpte
 tree-sitter generate
 tree-sitter test          # 语料全过即语法正确
-tree-sitter parse demo.zpte   # 任意模板文件的语法树预览
+tree-sitter parse demo.zpte.htm   # 任意模板文件的语法树预览
 ```
+
+模板后缀推荐：新增模板推荐 **`.zpte.htm`**（浏览器可直接以 HTML 预览 + 专属文件类型）；纯 IDE 项目也可用 **`.zpte`**；普通 `.htm` 保留向后兼容，扩展不主动接管。
 
 ### 安装为 Zed dev extension
 

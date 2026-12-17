@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- 语法测试夹具（`test/fixtures/`）与目检模板 `visual-check.zpte.htm` 统一改为 `.zpte.htm`
+  后缀，快照对照脚本同步匹配 `.zpte.htm` 并改用系统临时目录；README 补充后缀推荐说明
+
 ## 0.3.1（2026-12-16）
 
 - 对齐引擎 v1.22.0 语法面：`DIRECTIVE_KEYWORDS` 补 `props` 指令；新增组件
